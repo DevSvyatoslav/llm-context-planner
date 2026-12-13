@@ -1,0 +1,24 @@
+[project]
+name = "llm-context-planner"
+version = "0.1.0"
+description = "Local CLI for estimating LLM token usage in project files"
+readme = "README.md"
+authors = [
+    { name = "Svyatoslav-33", email = "" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "tiktoken>=0.14.0",
+]
+
+[project.scripts]
+llm-context-planner = "llm_context_planner.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
