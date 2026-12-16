@@ -1,23 +1,25 @@
 # llm-context-planner
 
-An offline-first Python CLI for estimating how many tokens your project files use with OpenAI's `tiktoken` encodings. Scan a single file or find the largest text files in a project before choosing what to add to an LLM context.
+Локальная CLI-утилита на Python для оценки количества токенов в файлах проекта перед тем, как формировать контекст LLM. Можно посчитать один UTF-8 текстовый файл или просканировать папку и найти самые крупные по числу токенов файлы.
 
-The scanner stays local: it does not upload or send your files to an API. On its first run, `tiktoken` may need to download and cache the selected vocabulary; later runs can use that cached vocabulary offline.
+[English version](README.en.md) · [Страница проекта](https://devsvyatoslav.github.io/llm-context-planner/)
 
-## Features
+## Возможности
 
-- Count tokens in one UTF-8 text file.
-- Recursively scan a directory and show the largest files first.
-- During directory scans, skip `.git` and `.venv` directories at any depth, symbolic links, and binary files.
-- Limit directory results with `--top` and select a `tiktoken` encoding with `--encoding`.
-- Continue past unreadable files while reporting warnings to standard error.
+- Подсчёт токенов в одном UTF-8 текстовом файле.
+- Рекурсивное сканирование папки и сортировка файлов по числу токенов.
+- Вывод топа файлов с помощью `--top`; выбор кодировки `tiktoken` через `--encoding`.
+- Пропуск папок `.git` и `.venv`, символических ссылок и бинарных файлов при сканировании папки.
+- Обработка файлов локально: содержимое не отправляется в API.
 
-## Requirements
+> Сейчас подсчёт выполняет CLI на вашем компьютере. Сайт проекта — страница-презентация, а не браузерный счётчик файлов.
 
-- Python 3.12 or newer
+## Требования
+
+- Python 3.12 или новее
 - [uv](https://docs.astral.sh/uv/)
 
-## Install
+## Установка и запуск
 
 ```bash
 git clone https://github.com/DevSvyatoslav/llm-context-planner.git
@@ -25,65 +27,54 @@ cd llm-context-planner
 uv sync
 ```
 
-Run the CLI from the repository with `uv run`, or install it as a tool:
-
-```bash
-uv run llm-context-planner --help
-# Optional: install the command into the uv tools directory
-uv tool install .
-```
-
-## Usage
-
-Count one file:
+Посчитать токены в файле:
 
 ```bash
 uv run llm-context-planner pyproject.toml
 ```
 
-Example:
+Пример:
 
 ```text
 pyproject.toml: 158 tokens
 ```
 
-Scan a project and show its 10 largest files (the default):
+Просканировать текущую папку и показать 10 самых крупных файлов:
 
 ```bash
 uv run llm-context-planner .
 ```
 
-Show only the five largest files, using a specific encoding:
+Показать 5 файлов, используя выбранную кодировку:
 
 ```bash
 uv run llm-context-planner ./src --top 5 --encoding o200k_base
 ```
 
-Directory results are sorted by token count, largest first. Files with equal counts are sorted by path. Hidden directories are included unless they are `.git` or `.venv`; symbolic links are skipped. A file is treated as binary if its initial sample contains a NUL byte or invalid UTF-8. Files are read as UTF-8, and files that cannot be decoded are skipped with a warning.
+Результаты папочного сканирования сортируются по убыванию числа токенов; при равенстве используется путь. Папки `.git` и `.venv` пропускаются на любой глубине. Бинарные файлы и символические ссылки не учитываются. Для текстовых файлов используется UTF-8; нечитаемые файлы пропускаются с предупреждением.
 
-## Encodings
+## Кодировки
 
-The default encoding is `o200k_base`. Pass another encoding supported by `tiktoken` with `--encoding`, for example:
+По умолчанию используется `o200k_base`. Можно выбрать другую кодировку, поддерживаемую `tiktoken`, например `cl100k_base`:
 
 ```bash
 uv run llm-context-planner . --encoding cl100k_base
 ```
 
-Token counts are estimates for the selected tokenizer; they are not a guarantee of how every model or API will account for a complete prompt.
+Подсчёт — оценка токенов выбранного токенизатора, а не гарантия точного учёта полного запроса конкретной моделью или API.
 
-## Development
-
-Install the project and development dependencies, then run the test suite:
+## Тесты
 
 ```bash
-uv sync
 uv run pytest
 ```
 
-## Project history
+При первом использовании `tiktoken` может скачать словарь кодировки. Он кэшируется локально; последующие запуски могут выполняться без сети.
 
-Svyatoslav created the initial MVP, including single-file counting and the first tests. The directory-scanning iteration was developed with AI assistance; the project remains maintained by its author.
+## История проекта
 
-## License
+Первый MVP — подсчёт токенов в одном файле и начальные тесты — разработал Svyatoslav. Рекурсивное сканирование добавлено в следующей итерации с помощью AI; проект развивается в открытой истории репозитория.
 
-No license has been added yet. Until one is selected, the repository's code is not explicitly licensed for reuse.
+## Лицензия
+
+В репозитории пока не выбрана лицензия. До её добавления код не следует считать явно разрешённым для повторного использования.
