@@ -6,23 +6,25 @@
     <meta name="theme-color" content="#101410">
     <meta
       name="description"
-      content="A local-first Python CLI that counts tiktoken tokens in project files and finds the largest files before you build an LLM context."
+      content="A local-first Python CLI that counts tiktoken tokens in UTF-8 text files before you build an LLM context."
+      id="page-description"
     >
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23101410'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='58' fill='%23b7f36b'%3E%23%3C/text%3E%3C/svg%3E"
     >
     <meta property="og:type" content="website">
-    <meta property="og:title" content="llm-context-planner — Know what fits">
+    <meta property="og:title" content="llm-context-planner — Know your token count" id="og-title">
     <meta
       property="og:description"
-      content="Find the largest files in your project by token count. A small, offline-first Python CLI."
+      content="Count tokens in a UTF-8 text file with a small, local-first Python CLI."
+      id="og-description"
     >
     <meta
       property="og:url"
       content="https://devsvyatoslav.github.io/llm-context-planner/"
     >
-    <title>llm-context-planner — Know what fits</title>
+    <title id="page-title">llm-context-planner — Know your token count</title>
     <link
       rel="canonical"
       href="https://devsvyatoslav.github.io/llm-context-planner/"
@@ -176,6 +178,22 @@
       }
 
       .nav-links .nav-github:hover {
+        border-color: var(--green);
+      }
+
+      .language-toggle {
+        min-width: 2.8rem;
+        min-height: 2.5rem;
+        padding: 0.4rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: transparent;
+        color: var(--green);
+        cursor: pointer;
+        font: 700 0.82rem var(--mono);
+      }
+
+      .language-toggle:hover {
         border-color: var(--green);
       }
 
@@ -700,23 +718,30 @@
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="site-header">
-      <nav class="nav wrap" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="llm-context-planner home">
+      <nav class="nav wrap" aria-label="Main navigation" data-i18n-aria="mainNav">
+        <a class="brand" href="#top" aria-label="llm-context-planner home" data-i18n-aria="home">
           <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
           <span class="brand-name">llm-context-planner</span>
         </a>
         <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#usage">Usage</a>
+          <a href="#features" data-i18n="featuresNav">Features</a>
+          <a href="#usage" data-i18n="usageNav">Usage</a>
           <a
             class="nav-github"
             href="https://github.com/DevSvyatoslav/llm-context-planner"
             target="_blank"
             rel="noopener noreferrer"
-          >View on GitHub <span aria-hidden="true">↗</span></a>
+          ><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></a>
+          <button
+            class="language-toggle"
+            id="language-toggle"
+            type="button"
+            aria-label="Switch language to Russian"
+            data-i18n-aria="switchLanguage"
+          >RU</button>
         </div>
       </nav>
     </header>
@@ -724,15 +749,14 @@
     <main id="main">
       <section class="hero wrap" id="top" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow">A small tool for a big context window</p>
-          <h1 id="hero-title">Know what fits <span>before you prompt.</span></h1>
+          <p class="eyebrow" data-i18n="eyebrow">A small tool for a big context window</p>
+          <h1 id="hero-title"><span data-i18n="heroTitle">Know your token count</span> <span data-i18n="heroAccent">before you prompt.</span></h1>
           <p class="hero-copy">
-            Find out which files use the most tokens. A local-first Python CLI
-            that helps you shape an LLM context without guessing.
+            <span data-i18n="heroCopy">Count tokens in a UTF-8 text file with a local-first Python CLI, so you can plan what to add to an LLM context.</span>
           </p>
           <div class="actions">
             <a class="button button-primary" href="#usage">
-              Get started <span aria-hidden="true">↓</span>
+              <span data-i18n="getStarted">Get started</span> <span aria-hidden="true">↓</span>
             </a>
             <a
               class="button button-secondary"
@@ -740,7 +764,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              Explore the source <span aria-hidden="true">↗</span>
+              <span data-i18n="exploreSource">Explore the source</span> <span aria-hidden="true">↗</span>
             </a>
           </div>
           <p class="hero-note">
@@ -748,24 +772,20 @@
               <path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
               <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Your project files stay on your machine.
+            <span data-i18n="localNote">Your project files stay on your machine.</span>
           </p>
         </div>
 
-        <div class="terminal" role="img" aria-label="Example terminal output showing the largest project files by token count">
+        <div class="terminal" role="img" aria-label="Example terminal output counting tokens in pyproject.toml" data-i18n-aria="terminalDescription">
           <div class="terminal-top">
             <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>project · terminal</span>
+            <span data-i18n="terminalLabel">project · terminal</span>
           </div>
           <div class="terminal-body">
-            <p class="terminal-command"><span class="prompt">$</span> uv run llm-context-planner . --top 5</p>
-            <p class="terminal-label">LARGEST FILES BY TOKEN COUNT</p>
-            <div class="file-row"><code>src/engine/context.py</code><strong>4,812 tokens</strong></div>
-            <div class="file-row"><code>docs/architecture.md</code><strong>2,307 tokens</strong></div>
-            <div class="file-row"><code>src/api/routes.py</code><strong>1,146 tokens</strong></div>
-            <div class="file-row"><code>README.md</code><strong>684 tokens</strong></div>
+            <p class="terminal-command"><span class="prompt">$</span> uv run llm-context-planner pyproject.toml</p>
+            <p class="terminal-label" data-i18n="terminalResultLabel">TOKEN COUNT</p>
             <div class="file-row"><code>pyproject.toml</code><strong>158 tokens</strong></div>
-            <p class="terminal-footer">Illustrative output · counts depend on your project and encoding</p>
+            <p class="terminal-footer" data-i18n="terminalFooter">Illustrative output · count depends on the file and tokenizer</p>
           </div>
         </div>
       </section>
@@ -773,28 +793,27 @@
       <section class="section" id="features" aria-labelledby="features-title">
         <div class="wrap">
           <div class="section-heading">
-            <p class="section-kicker">Built for quick answers</p>
-            <h2 id="features-title">A clearer picture of your context.</h2>
+            <p class="section-kicker" data-i18n="featuresKicker">Built for quick answers</p>
+            <h2 id="features-title" data-i18n="featuresTitle">A clearer picture of your context.</h2>
             <p class="section-intro">
-              Scan one file or inspect a whole project, then decide what belongs
-              in your next prompt.
+              <span data-i18n="featuresIntro">Check a text file before deciding what belongs in your next prompt.</span>
             </p>
           </div>
           <div class="feature-grid">
             <article class="feature-card">
               <span class="feature-icon" aria-hidden="true">#</span>
-              <h3>Count tokens locally</h3>
-              <p>Estimate file size with tiktoken encodings, right from your terminal.</p>
+              <h3 data-i18n="featureOneTitle">Count tokens locally</h3>
+              <p data-i18n="featureOneText">Estimate the token count of a UTF-8 text file right from your terminal.</p>
             </article>
             <article class="feature-card">
               <span class="feature-icon" aria-hidden="true">↘</span>
-              <h3>Find the biggest files</h3>
-              <p>Scan directories recursively and get a sorted top list with one command.</p>
+              <h3 data-i18n="featureTwoTitle">Use tiktoken</h3>
+              <p data-i18n="featureTwoText">Count with the o200k_base encoding used by the current CLI version.</p>
             </article>
             <article class="feature-card">
               <span class="feature-icon" aria-hidden="true">⌁</span>
-              <h3>Keep scans relevant</h3>
-              <p>Skip common environment and Git folders, binary files, and symbolic links.</p>
+              <h3 data-i18n="featureThreeTitle">Keep files on your device</h3>
+              <p data-i18n="featureThreeText">The CLI reads the file locally and does not send its contents to an LLM API.</p>
             </article>
           </div>
         </div>
@@ -803,36 +822,28 @@
       <section class="section" id="usage" aria-labelledby="usage-title">
         <div class="wrap usage-layout">
           <div>
-            <p class="section-kicker">From your terminal</p>
-            <h2 id="usage-title">One command to get oriented.</h2>
+            <p class="section-kicker" data-i18n="usageKicker">From your terminal</p>
+            <h2 id="usage-title" data-i18n="usageTitle">One command to get oriented.</h2>
             <div class="usage-copy">
               <p>
-                Install the project with <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer">uv</a>,
-                then point the CLI at a file or directory. Use <code>--top</code>
-                to choose how many files to show and <code>--encoding</code> to
-                select a tokenizer.
+                <span data-i18n="usageCopyOne">Install with</span> <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer">uv</a><span data-i18n="usageCopyTwo">, then pass the path to a UTF-8 text file to see its estimated token count.</span>
               </p>
               <p>
-                Requires Python 3.12 or newer. The first tiktoken run may
-                download its vocabulary; after it is cached, tokenization can
-                run offline.
+                <span data-i18n="usageCopyThree">Requires Python 3.12 or newer. On first use, tiktoken may download its vocabulary; once cached, counting can run offline.</span>
               </p>
             </div>
           </div>
-          <div class="code-panel" aria-label="Installation and usage examples">
-            <div class="code-panel-title">Quick start</div>
-            <pre><span class="code-comment"># Get the project</span>
+          <div class="code-panel" aria-label="Installation and usage examples" data-i18n-aria="codePanel">
+            <div class="code-panel-title" data-i18n="quickStart">Quick start</div>
+            <pre><span class="code-comment" data-i18n="commentClone"># Get the project</span>
 <span class="code-command">git clone https://github.com/DevSvyatoslav/llm-context-planner.git</span>
 <span class="code-command">cd llm-context-planner && uv sync</span>
 
-<span class="code-comment"># Count tokens in one file</span>
+<span class="code-comment" data-i18n="commentCount"># Count tokens in one file</span>
 <span class="code-command">uv run llm-context-planner README.md</span>
 
-<span class="code-comment"># Find the 10 largest files in this project</span>
-<span class="code-command">uv run llm-context-planner .</span>
-
-<span class="code-comment"># Show only the top 5 using a chosen encoding</span>
-<span class="code-command">uv run llm-context-planner ./src --top 5 --encoding o200k_base</span></pre>
+<span class="code-comment" data-i18n="commentTests"># Run the tests</span>
+<span class="code-command">uv run pytest</span></pre>
           </div>
         </div>
       </section>
@@ -847,11 +858,9 @@
               </svg>
             </span>
             <div>
-              <h3 id="privacy-title">Your code stays yours.</h3>
+              <h3 id="privacy-title" data-i18n="privacyTitle">Your code stays yours.</h3>
               <p>
-                The CLI reads files on your machine and does not send their
-                contents to an LLM service. tiktoken may fetch its tokenizer
-                vocabulary the first time you use an encoding.
+                <span data-i18n="privacyText">This is a project page, not an online file processor. The CLI counts tokens on your machine and does not send file contents to an LLM service. tiktoken may fetch its vocabulary the first time.</span>
               </p>
             </div>
           </div>
@@ -862,9 +871,9 @@
         <div class="wrap">
           <div class="cta">
             <div>
-              <p class="section-kicker">Open source · Python</p>
-              <h2 id="cta-title">Plan your context with fewer surprises.</h2>
-              <p>Read the docs, try it locally, or follow the project on GitHub.</p>
+              <p class="section-kicker" data-i18n="ctaKicker">Open source · Python</p>
+              <h2 id="cta-title" data-i18n="ctaTitle">Plan your context with fewer surprises.</h2>
+              <p data-i18n="ctaText">Read the docs, try it locally, or follow the project on GitHub.</p>
             </div>
             <a
               class="button button-primary"
@@ -872,7 +881,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              Visit the repository <span aria-hidden="true">↗</span>
+              <span data-i18n="visitRepo">Visit the repository</span> <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -881,12 +890,155 @@
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>Built by Svyatoslav · Made for local-first workflows.</p>
-        <nav class="footer-links" aria-label="Footer navigation">
+        <p data-i18n="footerNote">Built by Svyatoslav · Made for local-first workflows.</p>
+        <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria="footerNav">
           <a href="https://github.com/DevSvyatoslav/llm-context-planner" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/DevSvyatoslav/llm-context-planner/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
+          <a href="https://github.com/DevSvyatoslav/llm-context-planner/blob/main/README.md" target="_blank" rel="noopener noreferrer" data-i18n="documentation">Documentation</a>
         </nav>
       </div>
     </footer>
+    <script>
+      const translations = {
+        en: {
+          skip: "Skip to content",
+          mainNav: "Main navigation",
+          home: "llm-context-planner home",
+          featuresNav: "Features",
+          usageNav: "Usage",
+          viewGithub: "View on GitHub",
+          switchLanguage: "Switch language to Russian",
+          eyebrow: "A small tool for a big context window",
+          heroTitle: "Know your token count",
+          heroAccent: "before you prompt.",
+          heroCopy: "Count tokens in a UTF-8 text file with a local-first Python CLI, so you can plan what to add to an LLM context.",
+          getStarted: "Get started",
+          exploreSource: "Explore the source",
+          localNote: "Your project files stay on your machine.",
+          terminalDescription: "Example terminal output counting tokens in pyproject.toml",
+          terminalLabel: "project · terminal",
+          terminalResultLabel: "TOKEN COUNT",
+          terminalFooter: "Illustrative output · count depends on the file and tokenizer",
+          featuresKicker: "Built for quick answers",
+          featuresTitle: "A clearer picture of your context.",
+          featuresIntro: "Check a text file before deciding what belongs in your next prompt.",
+          featureOneTitle: "Count tokens locally",
+          featureOneText: "Estimate the token count of a UTF-8 text file right from your terminal.",
+          featureTwoTitle: "Use tiktoken",
+          featureTwoText: "Count with the o200k_base encoding used by the current CLI version.",
+          featureThreeTitle: "Keep files on your device",
+          featureThreeText: "The CLI reads the file locally and does not send its contents to an LLM API.",
+          usageKicker: "From your terminal",
+          usageTitle: "One command to get oriented.",
+          usageCopyOne: "Install with",
+          usageCopyTwo: ", then pass the path to a UTF-8 text file to see its estimated token count.",
+          usageCopyThree: "Requires Python 3.12 or newer. On first use, tiktoken may download its vocabulary; once cached, counting can run offline.",
+          codePanel: "Installation and usage examples",
+          quickStart: "Quick start",
+          commentClone: "# Get the project",
+          commentCount: "# Count tokens in one file",
+          commentTests: "# Run the tests",
+          privacyTitle: "Your code stays yours.",
+          privacyText: "This is a project page, not an online file processor. The CLI counts tokens on your machine and does not send file contents to an LLM service. tiktoken may fetch its vocabulary the first time.",
+          ctaKicker: "Open source · Python",
+          ctaTitle: "Plan your context with fewer surprises.",
+          ctaText: "Read the docs, try it locally, or follow the project on GitHub.",
+          visitRepo: "Visit the repository",
+          footerNote: "Built by Svyatoslav · Made for local-first workflows.",
+          footerNav: "Footer navigation",
+          documentation: "Documentation",
+          pageTitle: "llm-context-planner — Know your token count",
+          pageDescription: "A local-first Python CLI that counts tiktoken tokens in UTF-8 text files before you build an LLM context.",
+          ogDescription: "Count tokens in a UTF-8 text file with a small, local-first Python CLI."
+        },
+        ru: {
+          skip: "Перейти к содержимому",
+          mainNav: "Основная навигация",
+          home: "Главная страница llm-context-planner",
+          featuresNav: "Возможности",
+          usageNav: "Как использовать",
+          viewGithub: "Открыть на GitHub",
+          switchLanguage: "Переключить язык на английский",
+          eyebrow: "Небольшой инструмент для большого контекстного окна",
+          heroTitle: "Узнай количество токенов",
+          heroAccent: "до отправки промпта.",
+          heroCopy: "CLI-утилита на Python считает токены в UTF-8 текстовом файле локально, чтобы было проще планировать контекст для LLM.",
+          getStarted: "Начать",
+          exploreSource: "Посмотреть исходный код",
+          localNote: "Файлы проекта остаются на вашем компьютере.",
+          terminalDescription: "Пример вывода терминала с количеством токенов в pyproject.toml",
+          terminalLabel: "проект · терминал",
+          terminalResultLabel: "КОЛИЧЕСТВО ТОКЕНОВ",
+          terminalFooter: "Пример вывода · количество зависит от файла и токенизатора",
+          featuresKicker: "Быстрые и понятные ответы",
+          featuresTitle: "Понимайте размер контекста.",
+          featuresIntro: "Проверьте текстовый файл и решите, что добавить в следующий промпт.",
+          featureOneTitle: "Подсчёт токенов локально",
+          featureOneText: "Оцените количество токенов в UTF-8 файле прямо из терминала.",
+          featureTwoTitle: "Токенизатор tiktoken",
+          featureTwoText: "Текущая версия CLI использует кодировку o200k_base.",
+          featureThreeTitle: "Файлы остаются у вас",
+          featureThreeText: "CLI читает файл на компьютере и не отправляет его содержимое в API LLM.",
+          usageKicker: "В терминале",
+          usageTitle: "Начните с одной команды.",
+          usageCopyOne: "Установите проект с помощью",
+          usageCopyTwo: ", затем укажите путь к UTF-8 текстовому файлу, чтобы оценить количество токенов.",
+          usageCopyThree: "Нужен Python 3.12 или новее. При первом запуске tiktoken может скачать словарь; после кэширования подсчёт работает офлайн.",
+          codePanel: "Примеры установки и использования",
+          quickStart: "Быстрый старт",
+          commentClone: "# Скачайте проект",
+          commentCount: "# Посчитайте токены в файле",
+          commentTests: "# Запустите тесты",
+          privacyTitle: "Ваш код остаётся вашим.",
+          privacyText: "Это страница проекта, а не онлайн-обработчик файлов. CLI считает токены на вашем компьютере и не отправляет содержимое файлов в сервис LLM. При первом запуске tiktoken может загрузить словарь.",
+          ctaKicker: "Открытый исходный код · Python",
+          ctaTitle: "Планируйте контекст без сюрпризов.",
+          ctaText: "Читайте документацию, попробуйте CLI локально или следите за проектом на GitHub.",
+          visitRepo: "Перейти в репозиторий",
+          footerNote: "Проект Svyatoslav · Для локальной работы с файлами.",
+          footerNav: "Навигация в подвале",
+          documentation: "Документация",
+          pageTitle: "llm-context-planner — Подсчёт токенов",
+          pageDescription: "Локальная CLI-утилита на Python для подсчёта токенов tiktoken в UTF-8 текстовых файлах.",
+          ogDescription: "Подсчитывайте токены в UTF-8 текстовом файле с помощью локальной CLI-утилиты на Python."
+        }
+      };
+
+      const languageButton = document.querySelector("#language-toggle");
+      const pageDescription = document.querySelector("#page-description");
+      const ogTitle = document.querySelector("#og-title");
+      const ogDescription = document.querySelector("#og-description");
+
+      function setLanguage(language) {
+        const messages = translations[language];
+        document.documentElement.lang = language;
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const message = messages[element.dataset.i18n];
+          if (message) element.textContent = message;
+        });
+
+        document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+          const message = messages[element.dataset.i18nAria];
+          if (message) element.setAttribute("aria-label", message);
+        });
+
+        document.title = messages.pageTitle;
+        pageDescription.content = messages.pageDescription;
+        ogTitle.content = messages.pageTitle;
+        ogDescription.content = messages.ogDescription;
+        languageButton.textContent = language === "en" ? "RU" : "EN";
+        languageButton.setAttribute(
+          "aria-label",
+          messages.switchLanguage
+        );
+        languageButton.dataset.language = language === "en" ? "ru" : "en";
+      }
+
+      languageButton.addEventListener("click", () => {
+        setLanguage(languageButton.dataset.language);
+      });
+
+      setLanguage(navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en");
+    </script>
   </body>
 </html>

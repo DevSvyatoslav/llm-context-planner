@@ -1,41 +1,49 @@
-
 # llm-context-planner
 
-A small offline CLI tool to inspect token usage in your project files and plan what actually fits into an LLM's context window—without sending your code to any external APIs.
+Локальная CLI-утилита на Python для оценки количества токенов в текстовом файле перед тем, как добавлять его в контекст LLM. Подсчёт выполняется на вашем компьютере; содержимое файла не отправляется в API.
 
-I started building this because I wanted a fast, local way to check how heavy individual files are before pasting them into a prompt.
+[English version](README.en.md) · [Страница проекта](https://devsvyatoslav.github.io/llm-context-planner/)
 
-## Current Status (v0.1.0)
+## Возможности
 
-Right now, the tool does one thing well: it counts tokens in a single UTF-8 text file using OpenAI's `o200k_base` BPE encoding (`tiktoken`).
+- Подсчёт токенов в одном UTF-8 текстовом файле.
+- Токенизация с помощью [`tiktoken`](https://github.com/openai/tiktoken), по умолчанию — `o200k_base`.
+- Локальная работа после первой загрузки и кэширования словаря токенизатора.
 
+> Сейчас это CLI-программа, а не веб-счётчик: сайт проекта не загружает и не обрабатывает файлы в браузере.
 
-## Installation & Usage
+## Требования
 
-Requires Python 3.12+ and [uv](https://astral.sh).
+- Python 3.12 или новее
+- [uv](https://docs.astral.sh/uv/)
+
+## Установка и запуск
 
 ```bash
-# Clone the repository
-git clone https://github.com
+git clone https://github.com/DevSvyatoslav/llm-context-planner.git
 cd llm-context-planner
-
-# Count tokens in a file
+uv sync
 uv run llm-context-planner pyproject.toml
 ```
 
-Example output:
+Пример вывода:
 
 ```text
 pyproject.toml: 158 tokens
 ```
 
-## Running Tests
+При первом запуске `tiktoken` может скачать словарь кодировки. Он кэшируется локально; последующие запуски могут выполняться без сети.
+
+## Тесты
 
 ```bash
 uv run pytest
 ```
 
-## Notes
+## История проекта
 
-* **Offline note:** `tiktoken` downloads the `o200k_base` vocabulary file on its very first run and caches it locally. After that, everything works completely offline.
-* **Development:** Written by me; I used AI assistants to navigate library docs, debug errors, and review small changes.
+Первый MVP — подсчёт токенов в одном файле и начальные тесты — разработал Svyatoslav. Проект развивается с помощью AI-инструментов; изменения и тесты остаются частью истории репозитория.
+
+## Лицензия
+
+В репозитории пока не выбрана лицензия. До её добавления не следует считать код явно разрешённым для повторного использования.
