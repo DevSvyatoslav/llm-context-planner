@@ -1,7 +1,7 @@
 [project]
 name = "llm-context-planner"
-version = "0.1.0"
-description = "Local CLI for estimating LLM token usage in project files"
+version = "0.2.0"
+description = "Offline CLI for estimating token usage in project files"
 readme = "README.md"
 authors = [
     { name = "Svyatoslav-33", email = "" }
